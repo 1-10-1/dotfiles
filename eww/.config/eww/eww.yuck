@@ -1,0 +1,84 @@
+(deflisten workspaces_literal "./programs/bin/workspace_watcher")
+
+(defpoll volume :interval "5ms"
+"scripts/getvol")
+
+(defpoll gpu_info :interval "1s"
+"~/dev/waybar_programs/gpu_info.py")
+
+(defpoll stopwatch :interval "1s" "cat ./scripts/stp.txt")
+
+(defpoll time :interval "10s"
+"date '+%I:%M'")
+
+(defpoll date :interval "12h"
+"date '+%B %d'")
+
+(defpoll disk :interval "1s"
+"~/.config/waybar/scripts/fsdata.sh")
+
+(defpoll cputemp :interval "1s"
+"scripts/temperature_info")
+
+(defwidget sep []
+  (box :class "separator" ""))
+
+(defwidget bar []
+  (centerbox :orientation "h"
+    (left)
+    (center)
+    (right)))
+
+(defwidget left []
+  (box :class "left"
+    :orientation "h"
+    :space-evenly false
+    :halign "start"
+    :spacing 0
+    (button :class "archicon" (label :class "archlabel" :text "󰣇"))
+    (sep)
+    (label :class "time" :tooltip date :text " ${time}")
+    (sep)
+    (eventbox :onscroll "./scripts/changevol.py {}" :onclick "pamixer -t" (label :class "volume" :text "󰋋 ${volume}%"))
+    (sep)
+    (label :class "gpu" :text "${gpu_info}")
+  ))
+
+(defwidget center []
+  (box :class "center"
+    :orientation "h"
+    :space-evenly false
+    :spacing 0
+    :halign "center"
+    (literal :content workspaces_literal)
+  ))
+
+(defwidget right []
+  (box :orientation "h"
+    :space-evenly false
+    :halign "end"
+    :class "right"
+    ; (label :class "network" :markup "<span color='#45c4b5'> ${EWW_NET['enp4s0'].NET_UP / 1024}kB</span> <span color='#45c44d'> ${EWW_NET['enp4s0'].NET_DOWN / 1024}kB</span>")
+    (label :class "cpu" :text "󰻠 ${round(EWW_CPU.avg, 0)}% ${cputemp}C")
+    (sep)
+    (label :class "memory" :text " ${round(EWW_RAM.used_mem_perc, 0)}%")
+    (sep)
+    (label :class "disk" :text " ${round(EWW_DISK['/'].used_perc, 0)}%")
+    (sep)
+    (systray :class "tray" :spacing 10 :orientation "h" :space-evenly true :icon-size 20 :prepend-new true)
+    (sep)
+    (eventbox :onclick "wlogout & disown" :cursor "pointer" (label :class "powericon" :text ""))
+  ))
+
+(defwindow bar
+  :monitor 0
+  :exclusive true
+  :windowtype "dock"
+  :geometry (geometry :x "0%"
+    :y "0%"
+    :width "100%"
+    :height "0px"
+  :anchor "top center")
+  :reserve (struts :side "top" :distance "5%")
+  (bar))
+

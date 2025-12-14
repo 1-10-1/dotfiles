@@ -1,0 +1,96 @@
+@import "colors.scss";
+
+* {
+  all: unset;
+  font-family: "JetbrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Overall bar background: very dark gray, not pure black */
+.bar {
+  background: $bg;
+  padding: 6px 0;
+  border-bottom: 1px solid $border;
+}
+
+.separator {
+  border-left: 1px solid $border;
+  margin: 0 10px;
+}
+
+/* --- SHARED STYLES --- */
+
+/* Neutral widget background + soft gray text */
+%widget-base {
+  /* dark gray */
+  color: #ababab;
+  /* soft light gray */
+}
+
+/* Only vertical separators between widgets */
+%widget-separator {
+  /* subtle separator */
+}
+
+/* No rounded borders anywhere */
+.archicon,
+.powericon,
+.volume,
+.time,
+.network,
+.cpu,
+.gpu,
+.memory,
+.disk,
+.updates,
+.tray,
+.workspaces {
+  @extend %widget-base;
+  @extend %widget-separator;
+  border-radius: 0;
+}
+
+/* --- INDIVIDUAL WIDGETS --- */
+
+.archicon {
+  margin: 0 0 0 20px;
+  padding: 2px 15px 2px 0px;
+}
+
+.powericon {
+  margin: 0 0 0 15px;
+  padding: 2px 25px 2px 0px;
+}
+
+/* Workspaces */
+
+.workspace_buttons {
+  padding: 0 6px;
+}
+
+.workspace_active {
+  color: $active;
+  font-weight: 800;
+  padding: 0 2px;
+}
+
+.workspace_inactive {
+  color: $inactive;
+}
+
+.workspaces {
+  padding: 0 10px;
+  margin: 0 20px;
+}
+
+.time,
+.volume,
+.cpu,
+.gpu,
+.memory,
+.disk,
+.updates,
+.tray {
+  padding: 0 15px;
+}
