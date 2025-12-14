@@ -67,7 +67,7 @@
     (sep)
     (systray :class "tray" :spacing 10 :orientation "h" :space-evenly true :icon-size 20 :prepend-new true)
     (sep)
-    (eventbox :onclick "wlogout & disown" :cursor "pointer" (label :class "powericon" :text ""))
+    (eventbox :onclick "~/.config/rofi/powermenu/type-4/powermenu.sh" :cursor "pointer" (label :class "powericon" :text ""))
   ))
 
 (defwindow bar
