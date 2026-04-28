@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstdint>
 #include <functional>
 
 namespace Utils
@@ -17,9 +18,7 @@ namespace Utils
 
     template<typename T>
     concept HasSize = requires(T const& t) {
-        {
-            t.size()
-        } -> std::convertible_to<std::size_t>;
+        { t.size() } -> std::convertible_to<std::size_t>;
     };
 
     template<typename SizeType = uint32_t, typename T>
@@ -37,10 +36,11 @@ namespace Utils
     }
 
     template<typename ReturnType, typename MemberType, typename ClassType>
-    auto member_offset(MemberType ClassType::*member) -> ReturnType
+    auto member_offset(MemberType ClassType::* member) -> ReturnType
     {
 #pragma GCC diagnostic ignored "-Wreturn-type"
-        return static_cast<ReturnType>(reinterpret_cast<uint64_t>(
-            reinterpret_cast<char const volatile*>(&(((ClassType*)0)->*member))));
+        return static_cast<ReturnType>(
+            reinterpret_cast<uint64_t>(reinterpret_cast<char const volatile*>(
+                &(((ClassType*)0)->*member))));
     }
 }  // namespace Utils

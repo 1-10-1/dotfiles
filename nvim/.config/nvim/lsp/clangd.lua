@@ -26,27 +26,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         if client and client.name == 'clangd' then
+            vim.treesitter.start()
             vim.keymap.set('n', '<C-\\>', function()
-                -- local params = { uri = vim.uri_from_bufnr(0) }
-                --
-                -- vim.lsp.buf_request(
-                --     0,
-                --     ---@diagnostic disable-next-line: param-type-mismatch
-                --     'textDocument/switchSourceHeader',
-                --     params,
-                --     function(err, result)
-                --         if err then
-                --             vim.notify('clangd error: ' .. err.message, vim.log.levels.ERROR)
-                --             return
-                --         end
-                --         if not result or result == '' then
-                --             vim.notify('No corresponding header/source found', vim.log.levels.INFO)
-                --             return
-                --         end
-                --         vim.cmd('edit ' .. vim.uri_to_fname(result))
-                --     end
-                -- )
-
                 vim.fn.jobstart({
                     vim.fn.stdpath 'config' .. '/scripts/jump_cpp_hpp.py',
                     vim.fn.expand '%:p',
@@ -73,8 +54,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 return {
     cmd = {
-        'clangd',
-        '-j=' .. 8,
+        '/usr/bin/clangd',
+        '-j=' .. 16,
         '--background-index',
         '--clang-tidy',
         '--fallback-style=llvm',

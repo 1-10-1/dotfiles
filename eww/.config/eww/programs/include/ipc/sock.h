@@ -2,7 +2,6 @@
 
 #include <memory>
 
-#include <fmt/core.h>
 #include <nlohmann/json.hpp>
 
 class HyprIPCSocket
@@ -11,7 +10,7 @@ public:
     static auto createSock1() -> std::unique_ptr<HyprIPCSocket>
     {
         return std::unique_ptr<HyprIPCSocket>(new HyprIPCSocket(
-            fmt::format("/run/user/1000/hypr/{}/.socket.sock",
+            std::format("/run/user/1000/hypr/{}/.socket.sock",
                         getenv("HYPRLAND_INSTANCE_SIGNATURE")),
             "r+"));
     }
@@ -19,7 +18,7 @@ public:
     static auto createSock2() -> std::unique_ptr<HyprIPCSocket>
     {
         return std::unique_ptr<HyprIPCSocket>(new HyprIPCSocket(
-            fmt::format("/run/user/1000/hypr/{}/.socket2.sock",
+            std::format("/run/user/1000/hypr/{}/.socket2.sock",
                         getenv("HYPRLAND_INSTANCE_SIGNATURE")),
             "r"));
     }
@@ -33,8 +32,8 @@ public:
 
     [[nodiscard]] auto getFile() const -> FILE* { return m_file; }
 
-    [[nodiscard]] auto
-    requestAndGetResponse(std::string const& request) const -> nlohmann::json;
+    [[nodiscard]] auto requestAndGetResponse(std::string const& request) const
+        -> nlohmann::json;
 
     [[nodiscard]] auto read() const -> std::string;
 

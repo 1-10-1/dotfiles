@@ -1,11 +1,8 @@
-#include <array>
-#include <chrono>
+#include <print>
 #include <string>
 #include <thread>
 
 #include "ipc/sock.h"
-
-#include <fmt/core.h>
 
 #include <nlohmann/json.hpp>
 
@@ -30,14 +27,14 @@ auto main() -> int
     }
     catch (std::runtime_error const& err)
     {
-        fmt::println("Couldn't connect to the sockets: '{}'", err.what());
+        std::println("Couldn't connect to the sockets: '{}'", err.what());
         exit(1);
     }
 
     json initial_title = hyprSock1->requestAndGetResponse("activeworkspace");
 
     system(
-        fmt::format("echo '{}'",
+        std::format("echo '{}'",
                     static_cast<std::string>(initial_title["lastwindowtitle"]))
             .c_str());
 
@@ -63,6 +60,6 @@ auto main() -> int
         std::string data =
             msg.substr(dataBeginPos, titleEndPos - dataBeginPos);
 
-        system(fmt::format("echo '{}'", data).c_str());
+        system(std::format("echo '{}'", data).c_str());
     };
 }
