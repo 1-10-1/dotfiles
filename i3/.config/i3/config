@@ -176,3 +176,5 @@ exec_always --no-startup-id ~/.config/i3/scripts/polybar.sh
 
 exec_always feh --bg-scale ~/.config/i3/wallpapers/night.png
 
+exec_always xset s off -dpms
+
