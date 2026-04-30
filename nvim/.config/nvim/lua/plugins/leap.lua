@@ -1,8 +1,6 @@
 return {
-    'ggandor/leap.nvim',
+    'https://codeberg.org/andyg/leap.nvim',
     lazy = false,
     dependencies = { 'tpope/vim-repeat' },
-    config = function()
-        require('leap').set_default_mappings()
-    end,
+    config = function() end,
 }

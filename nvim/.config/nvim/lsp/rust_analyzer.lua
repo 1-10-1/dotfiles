@@ -23,6 +23,17 @@ return {
     settings = {
         autoformat = false,
         ['rust-analyzer'] = {
+            cargo = {
+                features = 'all',
+            },
+            procMacro = {
+                ignored = {
+                    leptos_macro = {
+                        'component',
+                        'server',
+                    },
+                },
+            },
             check = {
                 command = 'clippy',
             },

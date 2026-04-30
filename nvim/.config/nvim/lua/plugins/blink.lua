@@ -49,7 +49,6 @@ return {
                         end,
                         desc = 'Snippet: Edit',
                     },
-                    -- when used in visual mode, prefills the selection as snippet body
                     {
                         '<leader>|a',
                         function()

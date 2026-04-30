@@ -4,7 +4,7 @@
 "scripts/getvol")
 
 (defpoll gpu_info :interval "1s"
-"~/dev/waybar_programs/gpu_info.py")
+"scripts/gpu.py")
 
 (defpoll stopwatch :interval "1s" "cat ./scripts/stp.txt")
 

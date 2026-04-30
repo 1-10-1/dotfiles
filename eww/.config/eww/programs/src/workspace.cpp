@@ -1,10 +1,10 @@
+#include <print>
 #include <stdexcept>
 #include <string>
 #include <thread>
 
 #include "ipc/sock.h"
 
-#include <fmt/core.h>
 #include <nlohmann/json.hpp>
 
 using namespace std::chrono_literals;
@@ -37,7 +37,7 @@ void echo_workspaces(size_t active_workspace, size_t numWorkspaces)
         bool active = active_workspace - 1 == i;
 
         eww_literal.append(
-            fmt::format("(eventbox :cursor \"pointer\" (button "
+            std::format("(eventbox :cursor \"pointer\" (button "
                         ":class "
                         "\"workspace_{1}\" :onclick \"hyprctl "
                         "dispatch workspace {0}\" (label "
@@ -50,7 +50,7 @@ void echo_workspaces(size_t active_workspace, size_t numWorkspaces)
 
     eww_literal.append(")");
 
-    system(fmt::format("echo '{}'", eww_literal).c_str());
+    system(std::format("echo '{}'", eww_literal).c_str());
 }
 
 auto main() -> int
@@ -65,7 +65,7 @@ auto main() -> int
     }
     catch (std::runtime_error const& err)
     {
-        fmt::println("Couldn't connect to the sockets: '{}'", err.what());
+        std::println("Couldn't connect to the sockets: '{}'", err.what());
         exit(1);
     }
 
