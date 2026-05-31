@@ -1,3 +1,16 @@
+local vue_language_server_path = vim.fn.stdpath 'data'
+    .. '/mason/packages/vue-language-server/node_modules/@vue/language-server'
+
+local tsserver_filetypes =
+    { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' }
+
+local vue_plugin = {
+    name = '@vue/typescript-plugin',
+    location = vue_language_server_path,
+    languages = { 'vue' },
+    configNamespace = 'typescript',
+}
+
 return {
     cmd = { 'vtsls', '--stdio' },
     root_markers = { 'package.json' },
@@ -5,15 +18,10 @@ return {
         vtsls = {
             tsserver = {
                 globalPlugins = {
-                    {
-                        name = '@vue/typescript-plugin',
-                        location = '/usr/lib/node_modules/@vue/language-server',
-                        languages = { 'vue' },
-                        configNamespace = 'typescript',
-                    },
+                    vue_plugin,
                 },
             },
         },
     },
-    filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+    filetypes = tsserver_filetypes,
 }

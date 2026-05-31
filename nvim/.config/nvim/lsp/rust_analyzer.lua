@@ -24,9 +24,11 @@ return {
         autoformat = false,
         ['rust-analyzer'] = {
             cargo = {
+                allTargets = true,
                 features = 'all',
             },
             procMacro = {
+                enable = true,
                 ignored = {
                     leptos_macro = {
                         'component',
@@ -34,8 +36,29 @@ return {
                     },
                 },
             },
+            checkOnSave = {
+                enable = true,
+                command = 'clippy',
+            },
+            inlayHints = {
+                typeHints = { enable = true },
+                parameterHints = { enable = true },
+                closingBraceHints = { enable = true },
+            },
             check = {
                 command = 'clippy',
+                ignore = { 'dead_code', 'unused_imports', 'unused_variables' },
+            },
+            completion = {
+                addColonsToModule = true,
+                snippets = {
+                    custom = {
+                        thread_spawn = {
+                            body = 'std::thread::spawn(move || {\n    $0\n});',
+                            description = 'Spawn a thread',
+                        },
+                    },
+                },
             },
         },
     },

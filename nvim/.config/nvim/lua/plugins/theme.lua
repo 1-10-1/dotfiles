@@ -5,6 +5,8 @@ return {
         config = function()
             require('themery').setup {
                 themes = {
+                    'tokyonight-night',
+                    'tokyonight-storm',
                     'evergarden',
                     'oxocarbon',
                     'ayu',
@@ -37,7 +39,7 @@ return {
             underline_current_line = true,
             colors = {
                 foreground = '#c5c8c6',
-                background = '#1d1f21',
+                background = '#2a2a2a',
                 selection = '#373b41',
                 line = '#282a2e',
                 comment = '#969896',
@@ -89,6 +91,12 @@ return {
                 highlight_overrides = {},
             }
         end,
+    },
+    {
+        'folke/tokyonight.nvim',
+        lazy = false,
+        priority = 1000,
+        opts = {},
     },
     {
         'felipeagc/fleet-theme-nvim',
@@ -165,7 +173,7 @@ return {
                     diagnostics = {},
                     spell = {},
                 },
-                overrides = { Normal = { bg = '#1a1a1a' } },
+                overrides = { Normal = { bg = '#2a2a2a' } },
                 color_overrides = {},
             }
         end,
@@ -175,9 +183,9 @@ return {
         lazy = false,
         priority = 1000,
         config = function()
-            vim.api.nvim_set_hl(0, 'Normal', { bg = '#1a1a1a' })
-            vim.api.nvim_set_hl(0, 'NormalFloat', { bg = '#1a1a1a' })
-            vim.api.nvim_set_hl(0, 'NormalNC', { bg = '#1a1a1a' })
+            vim.api.nvim_set_hl(0, 'Normal', { bg = '#2a2a2a' })
+            vim.api.nvim_set_hl(0, 'NormalFloat', { bg = '#2a2a2a' })
+            vim.api.nvim_set_hl(0, 'NormalNC', { bg = '#2a2a2a' })
         end,
     },
     {
@@ -185,7 +193,7 @@ return {
         priority = 1000,
         config = function()
             vim.g.mellow_highlight_overrides = {
-                ['NormalNC'] = { bg = '#1a1a1a' },
+                ['NormalNC'] = { bg = '#2a2a2a' },
             }
         end,
     },
@@ -200,7 +208,7 @@ return {
                 transparent = trans, -- Enable transparent background
                 colors = {
                     fg = '#abb2bf',
-                    bg = '#1a1a1a',
+                    bg = '#2a2a2a',
                     gray = '#676e7b',
                     pink = '#e06c75',
                     green = '#98c379',
@@ -233,18 +241,18 @@ return {
         priority = 1000,
         config = function()
             require('ayu').setup {
-                overrides = {
-                    Normal = { bg = '#1a1a1a' },
-                    NormalFloat = { bg = '#1a1a1a' },
-                    ColorColumn = { bg = '#1a1a1a' },
-                    SignColumn = { bg = '#1a1a1a' },
-                    Folded = { bg = '#1a1a1a' },
-                    FoldColumn = { bg = '#1a1a1a' },
-                    CursorLine = { bg = '#1a1a1a' },
-                    CursorColumn = { bg = '#1a1a1a' },
-                    VertSplit = { bg = '#1a1a1a' },
-                    Comment = { fg = '#5A6374', italic = false }, -- more subdued comments
-                },
+                -- overrides = {
+                --     Normal = { bg = '#2a2a2a' },
+                --     NormalFloat = { bg = '#2a2a2a' },
+                --     ColorColumn = { bg = '#2a2a2a' },
+                --     SignColumn = { bg = '#2a2a2a' },
+                --     Folded = { bg = '#2a2a2a' },
+                --     FoldColumn = { bg = '#2a2a2a' },
+                --     CursorLine = { bg = '#2a2a2a' },
+                --     CursorColumn = { bg = '#2a2a2a' },
+                --     VertSplit = { bg = '#2a2a2a' },
+                --     Comment = { fg = '#5A6374', italic = false }, -- more subdued comments
+                -- },
             }
         end,
     },
@@ -301,7 +309,7 @@ return {
                 },
                 color_overrides = {
                     all = {
-                        base = '#1a1a1a',
+                        -- base = '#2a2a2a',
                     },
                 },
             }
