@@ -114,6 +114,6 @@ export PATH="/home/aether/.local/bin/:$PATH"
 export LD_LIBRARY_PATH="/home/aether/.local/lib64:${LD_LIBRARY_PATH}"
 export PIPENV_VENV_IN_PROJECT=true
 
-source /usr/share/nvm/init-nvm.sh
-
 eval $(thefuck --alias)
+
+alias nvmain="nvim --listen /tmp/nvmain.sock"
