@@ -1,5 +1,3 @@
-require 'core.options'
-require 'core.keymaps'
-require 'core.misc'
-require 'core.plugins'
-require 'core.lsp'
+require('vim._core.ui2').enable({})
+
+require('options')
