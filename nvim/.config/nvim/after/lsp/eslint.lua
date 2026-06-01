@@ -1,0 +1,3 @@
+-- TODO: copy this one from nvim-lspconfig. It uses the util module there so u can't just copy-paste this one.
+-- also https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md go on from glsl_analyzer
+-- copy pasta from lsp/ or figure out how to extend/override
