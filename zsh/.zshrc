@@ -117,3 +117,10 @@ export PIPENV_VENV_IN_PROJECT=true
 eval $(thefuck --alias)
 
 alias nvmain="nvim --listen /tmp/nvmain.sock"
+
+export PNPM_HOME="/root/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
