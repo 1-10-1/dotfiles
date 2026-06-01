@@ -36,10 +36,9 @@ return {
             'stylua',
 
             -- linters
-            -- "eslint_d",
+            'eslint_d',
             -- "luacheck",
             -- "proselint",
-            'shellcheck',
         },
     },
 }
