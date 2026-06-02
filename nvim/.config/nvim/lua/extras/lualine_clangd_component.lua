@@ -32,7 +32,7 @@ start_job() -- first run
 M.timer = vim.loop.new_timer()
 M.timer:start(
     0, -- initial delay
-    250, -- repeat every 250 ms
+    2000, -- repeat every 250 ms
     vim.schedule_wrap(start_job)
 )
 
