@@ -9,19 +9,21 @@ local diagnostic_icons = {
 vim.diagnostic.config {
     -- Show diagnostic text only on the current line.
     -- Keeps the buffer beautiful instead of polluted.
-    virtual_text = {
-        current_line = true,
-        spacing = 4,
-        prefix = function(diagnostic)
-            local icons = {
-                [vim.diagnostic.severity.ERROR] = diagnostic_icons.Error,
-                [vim.diagnostic.severity.WARN] = diagnostic_icons.Warn,
-                [vim.diagnostic.severity.INFO] = diagnostic_icons.Info,
-                [vim.diagnostic.severity.HINT] = diagnostic_icons.Hint,
-            }
-            return icons[diagnostic.severity] or '●'
-        end,
-    },
+
+    virtual_text = false,
+    -- virtual_text = {
+    --     current_line = true,
+    --     spacing = 4,
+    --     prefix = function(diagnostic)
+    --         local icons = {
+    --             [vim.diagnostic.severity.ERROR] = diagnostic_icons.Error,
+    --             [vim.diagnostic.severity.WARN] = diagnostic_icons.Warn,
+    --             [vim.diagnostic.severity.INFO] = diagnostic_icons.Info,
+    --             [vim.diagnostic.severity.HINT] = diagnostic_icons.Hint,
+    --         }
+    --         return icons[diagnostic.severity] or '●'
+    --     end,
+    -- },
 
     -- Keep this off unless you want diagnostics as full extra lines.
     virtual_lines = false,

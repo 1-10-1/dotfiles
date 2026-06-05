@@ -1,0 +1,48 @@
+# ~/.config/neovide/config.toml
+
+# Window decorations:
+# full        = normal titlebar
+# none        = no OS decorations; harder to move/resize
+# transparent = macOS only transparent titlebar
+# buttonless  = macOS only, titlebar without traffic-light buttons
+frame = "full"
+
+# Startup size.
+# Pick ONE of: size, grid, maximized.
+# size = "1400x900"
+# grid = "140x42"
+maximized = false
+
+# Keep Neovide rendering efficiently when idle.
+idle = true
+
+# Keep vsync on unless you are diagnosing frame timing.
+vsync = true
+
+# Keep multigrid ON.
+# Turning this on disables smooth scrolling, floating-window blur, and animated windows.
+no-multigrid = false
+
+# Detach from terminal when launched from shell.
+fork = false
+
+# Use normal Neovim from PATH.
+# neovim-bin = "/usr/bin/nvim"
+
+# Use arrow mouse cursor instead of I-beam.
+mouse-cursor-icon = "arrow"
+
+# macOS-only conveniences.
+title-hidden = false
+system-native-tabs = false
+
+[font]
+# Replace with your font.
+normal = "Maple Mono NF"
+size = 13.0
+hinting = "full"
+edging = "antialias"
+
+[box-drawing]
+# "native" can make borders/lines cleaner in many fonts.
+mode = "native"
