@@ -12,6 +12,15 @@ vim.keymap.set(
     { desc = 'Suppress clang-tidy diagnostic in the config' }
 )
 
+vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client.name == 'clangd' then
+            vim.treesitter.start()
+        end
+    end,
+})
+
 vim.keymap.set('n', '|', function()
     vim.fn.jobstart({ vim.fn.stdpath 'config' .. '/scripts/clangd_utils.py' }, {
         stdout_buffered = true,
@@ -26,7 +35,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         if client and client.name == 'clangd' then
-            vim.treesitter.start()
+            -- vim.treesitter.start()
             vim.keymap.set('n', '<C-\\>', function()
                 vim.fn.jobstart({
                     vim.fn.stdpath 'config' .. '/scripts/jump_cpp_hpp.py',

@@ -124,3 +124,5 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 
+source /usr/share/nvm/init-nvm.sh
+

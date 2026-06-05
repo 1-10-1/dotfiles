@@ -1,11 +1,13 @@
 return {
     'folke/zen-mode.nvim',
-    keys = { {
-        '~',
-        function()
-            require('zen-mode').toggle()
-        end,
-    } },
+    keys = {
+        {
+            '~',
+            function()
+                require('zen-mode').toggle()
+            end,
+        },
+    },
     opts = {
         window = {
             backdrop = 0.8, -- shade the backdrop of the Zen window. Set to 1 to keep the same as Normal

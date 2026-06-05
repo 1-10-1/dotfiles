@@ -246,11 +246,11 @@ return {
             local filetypes = {
                 lua = true,
                 python = true,
-                cpp = true,
+                cpp = false,
                 c = true,
                 javascript = true,
                 typescript = true,
-                rust = true,
+                rust = false,
             }
             return filetypes[vim.bo[bufnr].filetype]
                 -- A useful way to keep aerial closed when closed manually

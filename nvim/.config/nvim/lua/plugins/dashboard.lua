@@ -32,7 +32,12 @@ return {
                 },
                 vertical_center = true,
                 center = {
-                    { action = 'Telescope find_files', desc = ' Find File', icon = ' ', key = 'f' },
+                    {
+                        action = 'Telescope find_files',
+                        desc = ' Find File',
+                        icon = ' ',
+                        key = 'f',
+                    },
                     { action = 'ene | startinsert', desc = ' New File', icon = ' ', key = 'n' },
                     {
                         action = "lua require('telescope').extensions.recent_files.pick()",
@@ -40,9 +45,24 @@ return {
                         icon = ' ',
                         key = 'r',
                     },
-                    { action = 'Telescope live_grep', desc = ' Find Text', icon = ' ', key = 'g' },
-                    { action = 'edit ~/.config/nvim | lua require("oil").open()', desc = ' Config', icon = ' ', key = 'c' },
-                    { action = 'lua require("persistence").load()', desc = ' Restore Session', icon = ' ', key = 's' },
+                    {
+                        action = 'Telescope live_grep',
+                        desc = ' Find Text',
+                        icon = ' ',
+                        key = 'g',
+                    },
+                    {
+                        action = 'edit ~/.config/nvim | lua require("oil").open()',
+                        desc = ' Config',
+                        icon = ' ',
+                        key = 'c',
+                    },
+                    {
+                        action = 'lua require("persistence").load()',
+                        desc = ' Restore Session',
+                        icon = ' ',
+                        key = 's',
+                    },
                     { action = 'Lazy', desc = ' Lazy', icon = '󰒲 ', key = 'l' },
                     {
                         action = function()
@@ -56,7 +76,15 @@ return {
                 footer = function()
                     local stats = require('lazy').stats()
                     local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
-                    return { '⚡ Neovim loaded ' .. stats.loaded .. '/' .. stats.count .. ' plugins in ' .. ms .. 'ms' }
+                    return {
+                        '⚡ Neovim loaded '
+                            .. stats.loaded
+                            .. '/'
+                            .. stats.count
+                            .. ' plugins in '
+                            .. ms
+                            .. 'ms',
+                    }
                 end,
             },
         }
