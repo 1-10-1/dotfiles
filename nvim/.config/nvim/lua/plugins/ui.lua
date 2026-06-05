@@ -108,6 +108,14 @@ return {
             preset = 'classic',
             transparent_bg = true,
             transparent_cursorline = true,
+            options = {
+                add_messages = {
+                    display_count = true,
+                },
+                multilines = {
+                    enabled = true,
+                },
+            },
         },
     },
 

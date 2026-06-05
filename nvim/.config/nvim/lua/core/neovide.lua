@@ -42,11 +42,11 @@ g.neovide_padding_right = 10
 
 -- Whole-window opacity.
 -- 1.0 = opaque, 0.8 = fairly transparent.
-g.neovide_opacity = 0.92
+g.neovide_opacity = 0.8
 
 -- Background opacity for Normal.
 -- Keep 1.0 if you only want titlebar/window opacity behavior.
-g.neovide_normal_opacity = 0.92
+g.neovide_normal_opacity = 0.8
 
 -- Window blur; officially documented as macOS-focused.
 g.neovide_window_blurred = true
