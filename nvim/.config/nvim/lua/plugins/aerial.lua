@@ -193,6 +193,9 @@ return {
             -- List of filetypes to ignore.
             filetypes = {
                 'oil',
+                'toml',
+                'yaml',
+                'json',
             },
 
             -- Ignored buftypes.

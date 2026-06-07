@@ -43,7 +43,6 @@ edging = "antialias"
 
 [[font.normal]]
 family = "Maple Mono NF"
-style = "Bold"
 
 [box-drawing]
 # "native" can make borders/lines cleaner in many fonts.

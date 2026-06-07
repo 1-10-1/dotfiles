@@ -4,8 +4,6 @@ return {
     dependencies = {
         { 'mason-org/mason.nvim', opts = { ensure_installed = { 'codelldb' } } },
         'mason-org/mason-lspconfig.nvim',
-        -- Useful status updates for LSP.
-        { 'j-hui/fidget.nvim', opts = {} },
     },
     opts = {
         ensure_installed = {
