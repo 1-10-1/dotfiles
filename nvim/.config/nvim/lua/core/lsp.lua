@@ -204,7 +204,6 @@ vim.lsp.enable {
     'lua_ls',
     'sqls',
     'clangd',
-    'rust_analyzer',
     'vtsls',
     'vue_ls',
     'cssls',

@@ -38,13 +38,13 @@ return {
             -- Determines where the aerial window will be opened
             --   edge   - open aerial at the far right/left of the editor
             --   window - open aerial to the right/left of the current window
-            placement = 'window',
+            placement = 'edge',
 
             -- When the symbols change, resize the aerial window (within min/max constraints) to fit
-            resize_to_content = true,
+            resize_to_content = false,
 
             -- Preserve window size equality with (:help CTRL-W_=)
-            preserve_equality = false,
+            preserve_equality = true,
         },
 
         -- Determines how the aerial window decides which buffer to display symbols for
@@ -56,7 +56,7 @@ return {
         --   unfocus       - close aerial when you leave the original source window
         --   switch_buffer - close aerial when you change buffers in the source window
         --   unsupported   - close aerial when attaching to a buffer that has no symbol source
-        close_automatic_events = { 'unsupported' },
+        close_automatic_events = {},
 
         -- Keymaps in aerial window. Can be any value that `vim.keymap.set` accepts OR a table of keymap
         -- options with a `callback` (e.g. { callback = function() ... end, desc = "", nowait = true })
@@ -191,7 +191,9 @@ return {
             diff_windows = true,
 
             -- List of filetypes to ignore.
-            filetypes = {},
+            filetypes = {
+                'oil',
+            },
 
             -- Ignored buftypes.
             -- Can be one of the following:
@@ -246,11 +248,11 @@ return {
             local filetypes = {
                 lua = true,
                 python = true,
-                cpp = false,
+                cpp = true,
                 c = true,
                 javascript = true,
                 typescript = true,
-                rust = false,
+                rust = true,
             }
             return filetypes[vim.bo[bufnr].filetype]
                 -- A useful way to keep aerial closed when closed manually

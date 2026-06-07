@@ -37,11 +37,13 @@ title-hidden = false
 system-native-tabs = false
 
 [font]
-# Replace with your font.
-normal = "Maple Mono NF"
 size = 13.0
 hinting = "full"
 edging = "antialias"
+
+[[font.normal]]
+family = "Maple Mono NF"
+style = "Bold"
 
 [box-drawing]
 # "native" can make borders/lines cleaner in many fonts.

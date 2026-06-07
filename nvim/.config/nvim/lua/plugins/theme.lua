@@ -12,6 +12,7 @@ return {
                     'ayu',
                     'mellow',
                     'one_monokai',
+                    'onedark',
                     'catppuccin',
                     'gruvbox',
                     'gruvbox-material',
@@ -34,6 +35,15 @@ return {
         'bluz71/vim-moonfly-colors',
         lazy = false,
         priority = 1000,
+    },
+    {
+        'navarasu/onedark.nvim',
+        priority = 1000, -- make sure to load this before all the other start plugins
+        config = function()
+            require('onedark').setup {
+                style = 'darker',
+            }
+        end,
     },
     {
         'armannikoyan/rusty',
@@ -214,7 +224,7 @@ return {
                 transparent = trans, -- Enable transparent background
                 colors = {
                     fg = '#abb2bf',
-                    bg = '#2a2a2a',
+                    bg = '#080808',
                     gray = '#676e7b',
                     pink = '#e06c75',
                     green = '#98c379',

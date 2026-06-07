@@ -8,11 +8,11 @@ local g = vim.g
 local opt = vim.opt
 local keymap = vim.keymap.set
 
-opt.guifont = table.concat({
-    'Maple Mono NF',
-    'Symbols Nerd Font Mono',
-    'Noto Color Emoji',
-}, ',') .. ':h13:#h-full:#e-antialias'
+-- opt.guifont = table.concat({
+--     'Maple Mono NF',
+--     'Symbols Nerd Font Mono',
+--     'Noto Color Emoji',
+-- }, ',') .. ':h13:#h-full:#e-antialias:'
 
 opt.linespace = 0
 
@@ -22,7 +22,6 @@ g.neovide_scale_factor = 1.0
 -- Only useful if you use #e-subpixelantialias in guifont.
 g.neovide_pixel_geometry = 'RGBH'
 
--- Defaults are usually fine.
 -- Lower contrast/gamma can look closer to Alacritty-like rendering.
 g.neovide_text_gamma = 0.0
 g.neovide_text_contrast = 0.5
@@ -31,39 +30,39 @@ g.neovide_text_contrast = 0.5
 -- Padding / spacing
 -- =========================================================
 
-g.neovide_padding_top = 8
-g.neovide_padding_bottom = 8
-g.neovide_padding_left = 10
-g.neovide_padding_right = 10
+g.neovide_padding_top = 10
+g.neovide_padding_bottom = 10
+g.neovide_padding_left = 12
+g.neovide_padding_right = 12
 
 -- =========================================================
 -- Transparency / blur / window polish
 -- =========================================================
 
 -- Whole-window opacity.
--- 1.0 = opaque, 0.8 = fairly transparent.
-g.neovide_opacity = 0.8
+-- Lower than 1.0 makes the UI feel more glassy.
+g.neovide_opacity = 1.0
 
 -- Background opacity for Normal.
--- Keep 1.0 if you only want titlebar/window opacity behavior.
-g.neovide_normal_opacity = 0.8
+g.neovide_normal_opacity = 1.0
 
--- Window blur; officially documented as macOS-focused.
+-- Window blur; mostly macOS-focused.
 g.neovide_window_blurred = true
 
 -- Floating window blur.
-g.neovide_floating_blur_amount_x = 3.0
-g.neovide_floating_blur_amount_y = 3.0
+-- Higher = more obvious float separation.
+g.neovide_floating_blur_amount_x = 6.0
+g.neovide_floating_blur_amount_y = 6.0
 
 -- Floating window shadow.
 g.neovide_floating_shadow = true
-g.neovide_floating_z_height = 12
+g.neovide_floating_z_height = 18
 g.neovide_light_angle_degrees = 45
-g.neovide_light_radius = 5
+g.neovide_light_radius = 8
 
 -- Rounded floating windows.
 -- 0.0 disables; 1.0 is very round.
-g.neovide_floating_corner_radius = 0.25
+g.neovide_floating_corner_radius = 0.35
 
 -- Windows-only.
 g.neovide_corner_preference = 'round'
@@ -73,27 +72,27 @@ g.neovide_corner_preference = 'round'
 -- =========================================================
 
 -- Window movement animation, e.g. :split layout changes.
--- 0 disables.
-g.neovide_position_animation_length = 0.30
+-- Higher = more visible split/window movement.
+g.neovide_position_animation_length = 0.45
 
 -- Smooth scroll duration.
--- 0 disables.
-g.neovide_scroll_animation_length = 0.30
+-- Higher = more cinematic scrolling.
+g.neovide_scroll_animation_length = 0.42
 
--- When jumping far, animate only the last few lines.
--- Use 9999 for dramatic full-distance animation.
-g.neovide_scroll_animation_far_lines = 1
+-- When jumping far, animate more of the distance.
+-- 1 = subtle, 9999 = dramatic full-distance animation.
+g.neovide_scroll_animation_far_lines = 9999
 
 -- =========================================================
 -- Cursor animation
 -- =========================================================
 
 -- Main cursor travel animation.
-g.neovide_cursor_animation_length = 0.11
+-- Higher = slower / more visible.
+g.neovide_cursor_animation_length = 0.6
 
 -- Short movements while typing.
--- Lower = snappier insert mode.
-g.neovide_cursor_short_animation_length = 0.025
+g.neovide_cursor_short_animation_length = 0.05
 
 -- Cursor trail.
 -- 0.0 = no trail, 1.0 = maximum smear.
@@ -101,8 +100,7 @@ g.neovide_cursor_trail_size = 1.0
 
 g.neovide_cursor_antialiasing = true
 
--- If true, cursor also animates while typing in insert mode.
--- Turn false if it feels laggy.
+-- Keep false so insert-mode typing does not feel mushy.
 g.neovide_cursor_animate_in_insert_mode = false
 
 -- Animate command-line cursor too.
@@ -119,22 +117,25 @@ g.neovide_cursor_hack = true
 -- "", "railgun", "torpedo", "pixiedust", "sonicboom", "ripple", "wireframe"
 g.neovide_cursor_vfx_mode = 'railgun'
 
-g.neovide_cursor_vfx_opacity = 180.0
-g.neovide_cursor_vfx_particle_lifetime = 0.45
-g.neovide_cursor_vfx_particle_highlight_lifetime = 0.2
-g.neovide_cursor_vfx_particle_density = 0.6
-g.neovide_cursor_vfx_particle_speed = 10.0
-g.neovide_cursor_vfx_particle_phase = 1.5
-g.neovide_cursor_vfx_particle_curl = 1.0
+-- Dramatic but still usable railgun preset.
+g.neovide_cursor_vfx_opacity = 255.0
+g.neovide_cursor_vfx_particle_lifetime = 0.65
+g.neovide_cursor_vfx_particle_highlight_lifetime = 0.25
+g.neovide_cursor_vfx_particle_density = 1.1
+g.neovide_cursor_vfx_particle_speed = 12.0
+
+-- Railgun-specific shape controls.
+g.neovide_cursor_vfx_particle_phase = 1.8
+g.neovide_cursor_vfx_particle_curl = 0.6
 
 -- =========================================================
 -- Progress bar
 -- =========================================================
 
 g.neovide_progress_bar_enabled = true
-g.neovide_progress_bar_height = 4.0
-g.neovide_progress_bar_animation_speed = 200.0
-g.neovide_progress_bar_hide_delay = 0.2
+g.neovide_progress_bar_height = 6.0
+g.neovide_progress_bar_animation_speed = 260.0
+g.neovide_progress_bar_hide_delay = 0.35
 
 -- =========================================================
 -- Input / UX
@@ -161,7 +162,7 @@ g.neovide_refresh_rate = 144
 g.neovide_refresh_rate_idle = 5
 
 -- Forces constant redraw.
--- Useful only if animations stop early.
+-- Keep false unless animations seem to stop too early.
 g.neovide_no_idle = false
 
 -- Shows frametime graph.
