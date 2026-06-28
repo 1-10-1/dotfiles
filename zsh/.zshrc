@@ -126,3 +126,7 @@ esac
 
 source /usr/share/nvm/init-nvm.sh
 
+export OPENAI_API_KEY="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"
+
+export OPENVIKING_CONFIG_FILE=~/.openviking/ov.conf
+

@@ -18,6 +18,7 @@ return {
             'tailwindcss',
             'vtsls',
             'vue_ls',
+            'zls',
 
             -- debug adapters
             'codelldb',

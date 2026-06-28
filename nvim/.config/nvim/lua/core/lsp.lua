@@ -194,7 +194,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.diagnostic.jump { count = -1, float = true }
         end, opt 'Prev Diagnostic')
         map('n', '<Leader>dv', function()
-            vim.diagnostic.config { virtual_text = not vim.diagnostic.config().virtual_text }
+            require('tiny-inline-diagnostic').toggle()
         end, opt 'Toggle diagnostic virtual text')
         -- stylua: ignore end
     end,
@@ -205,6 +205,7 @@ vim.lsp.enable {
     'sqls',
     'clangd',
     'vtsls',
+    'zls',
     'rust_analyzer',
     'vue_ls',
     'cssls',

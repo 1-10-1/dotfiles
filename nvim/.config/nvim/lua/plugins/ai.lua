@@ -1,15 +1,15 @@
 return {
     'nickjvandyke/opencode.nvim',
-    version = '*', -- Latest stable release
+    version = '*',
+    lazy = false,
     dependencies = {
         {
-            -- `snacks.nvim` integration is recommended, but optional
-            ---@module "snacks" <- Loads `snacks.nvim` types for configuration intellisense
+            ---@module "snacks"
             'folke/snacks.nvim',
-            optional = true,
             opts = {
-                input = {}, -- Enhances `ask()`
-                picker = { -- Enhances `select()`
+                input = {},
+                picker = {
+                    enabled = true,
                     actions = {
                         opencode_send = function(...)
                             return require('opencode').snacks_picker_send(...)
@@ -48,16 +48,5 @@ return {
         vim.keymap.set('n', 'goo', function()
             return require('opencode').operator '@this ' .. '_'
         end, { desc = 'Add line to opencode', expr = true })
-
-        vim.keymap.set('n', '<S-C-u>', function()
-            require('opencode').command 'session.half.page.up'
-        end, { desc = 'Scroll opencode up' })
-        vim.keymap.set('n', '<S-C-d>', function()
-            require('opencode').command 'session.half.page.down'
-        end, { desc = 'Scroll opencode down' })
-
-        -- You may want these if you use the opinionated `<C-a>` and `<C-x>` keymaps above
-        vim.keymap.set('n', 'A-+', '<C-a>', { desc = 'Increment under cursor', noremap = true })
-        vim.keymap.set('n', 'A--', '<C-x>', { desc = 'Decrement under cursor', noremap = true })
     end,
 }
