@@ -111,7 +111,7 @@ source $ZSH/oh-my-zsh.sh
 [[ ! -f /home/aether/.p10k.zsh ]] || source /home/aether/.p10k.zsh
 
 export PATH="/home/aether/.local/bin/:$PATH"
-export LD_LIBRARY_PATH="/home/aether/.local/lib64:${LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH="/home/aether/.local/lib/:/home/aether/.local/lib64:${LD_LIBRARY_PATH}"
 export PIPENV_VENV_IN_PROJECT=true
 
 eval $(thefuck --alias)
@@ -129,4 +129,5 @@ source /usr/share/nvm/init-nvm.sh
 export OPENAI_API_KEY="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"
 
 export OPENVIKING_CONFIG_FILE=~/.openviking/ov.conf
-
+export SLANG_INCLUDE_DIR=/usr/include/shader-slang
+export SLANG_LIB_DIR=/home/aether/.local/lib/

@@ -207,6 +207,7 @@ vim.lsp.enable {
     'vtsls',
     'zls',
     'rust_analyzer',
+    'slangd',
     'vue_ls',
     'cssls',
     'tailwindcss',

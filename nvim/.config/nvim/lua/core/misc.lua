@@ -6,6 +6,8 @@ vim.filetype.add {
         tesc = 'glsl',
         geom = 'glsl',
         comp = 'glsl',
+        slang = 'shaderslang',
+        slangh = 'shaderslang',
     },
 }
 
