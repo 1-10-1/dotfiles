@@ -73,9 +73,6 @@ return {
                 '--all-targets',
                 '--all-features',
                 '--message-format=json',
-                '--',
-                '-D',
-                'warnings',
             }
             lint.linters.clippy.ignore_exitcode = true
             lint.linters.clippy.parser = function(output, bufnr, linter_cwd)
